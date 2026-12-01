@@ -10,7 +10,7 @@ public static class FeastDayDates
   public static readonly DateOnly Trumpets = DateOnly.Parse("2026-09-12");
   public static readonly DateOnly YomKippur = DateOnly.Parse("2026-09-21");
   public static readonly DateOnly Tabernacles = DateOnly.Parse("2026-09-26");
-  public static readonly DateOnly Hanukkah = DateOnly.Parse("2026-12-16");    
+  public static readonly DateOnly Hanukkah = DateOnly.Parse("2026-12-05");    
 
 
   public static IReadOnlyList<DateOnly> List(bool includeMinValue = false)
