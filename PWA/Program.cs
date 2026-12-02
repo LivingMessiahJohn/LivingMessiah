@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.JSInterop;
 using PWA;
 using PWA.Components.Moon.Data;
 using PWA.Components.Omer.Data;
@@ -22,12 +24,6 @@ Log.Logger = new LoggerConfiguration()
 	.CreateLogger();
 */
 
-Log.Logger = new LoggerConfiguration()
-		.MinimumLevel.Information()
-		.WriteTo.BrowserConsole()
-		.CreateLogger();
-
-builder.Logging.AddSerilog(Log.Logger);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
@@ -43,8 +39,6 @@ var apiBaseAddress = builder.Configuration["services:api:https:0"]
 		? "http://localhost:7071"  // Fallback for running PWA standalone
 		: builder.HostEnvironment.BaseAddress);  // Same as app base address in production
 
-Log.Information("API Base Address: {ApiBaseAddress}", apiBaseAddress);
-
 builder.Services.AddBlobApiService(apiBaseAddress);
 builder.Services.AddSpecialEventsApiService(apiBaseAddress);
 builder.Services.AddMoon();
@@ -55,11 +49,23 @@ builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.
 //builder.Services.AddScoped<MarkdownService>();
 builder.Services.AddPWAUpdater();
 
+var host = builder.Build();
+
+// BrowserConsole() with no runtime constructs a second WebAssembly JS runtime.
+// Module imports then return a null IJSObjectReference, so pass the host runtime.
+Log.Logger = new LoggerConfiguration()
+		.MinimumLevel.Information()
+		.WriteTo.BrowserConsole(jsRuntime: host.Services.GetRequiredService<IJSRuntime>())
+		.CreateLogger();
+
+host.Services.GetRequiredService<ILoggerFactory>().AddSerilog(Log.Logger, dispose: true);
+
+Log.Information("API Base Address: {ApiBaseAddress}", apiBaseAddress);
 Log.Information("PWA WebAssembly App Starting...");
 
 try
 {
-	await builder.Build().RunAsync();
+	await host.RunAsync();
 	Log.Information("PWA WebAssembly App Stopped cleanly");
 }
 catch (Exception ex)

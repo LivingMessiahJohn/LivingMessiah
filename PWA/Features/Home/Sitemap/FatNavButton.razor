@@ -1,0 +1,32 @@
+﻿
+@inject NavigationManager NavigationManager
+
+<button @onclick="ButtonClicked" type="button" title="@Nav!.Title @Nav!.HomeTitleSuffix"
+				class="btn @ButtonColor w-100 shadow-sm text-start @Padding @Nav!.DisabledHtml">
+	<div class="d-flex w-100 justify-content-between">
+		<i class="@Nav!.Icon fa-fw @IconSize text-dark" aria-hidden="true"></i>
+		<span class="@FontSize @Nav!.TextColor">@Nav!.Title</span>
+		<span class="float-end text-dark">
+			<span class="@HebrewCSS">@Nav!.HomeFloatRightHebrew</span>
+		</span>
+	</div>
+</button>
+
+@code {
+	[Parameter, EditorRequired] public Nav? Nav { get; set; }
+	[Parameter, EditorRequired] public MediaQuery? MediaQuery { get; set; }
+	[Parameter] public bool IsFeatured { get; set; } = false;
+
+	protected string Padding => $"{(MediaQuery == MediaQuery.Xs ? " px-1" : "")}";
+	protected string IconSize => $"{(MediaQuery == MediaQuery.Sm ? "" : " fa-2x")}";
+	protected string FontSize => $"{(MediaQuery == MediaQuery.Sm ? " fs-6" : " fs-5")}";
+	protected string HebrewCSS => $"{(MediaQuery == MediaQuery.Sm ? "hebrew16" : "hebrew")}";
+	
+	protected string ButtonColor => IsFeatured ? "btn-danger" : "btn-warning";
+
+	private void ButtonClicked() 
+	{
+		NavigationManager!.NavigateTo(Nav!.Index);
+	}
+
+}
