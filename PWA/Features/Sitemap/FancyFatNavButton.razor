@@ -2,11 +2,11 @@
 @inject NavigationManager NavigationManager
 
 <button @onclick="ButtonClicked" type="button" title="@Nav!.Title @Nav!.HomeTitleSuffix"
-				class="list-group-item @ButtonCollor mt-1 @Padding  @Nav!.DisabledHtml">
+				class="btn @ButtonColor w-100 shadow-sm text-start @Padding @Nav!.DisabledHtml">
 	<div class="d-flex w-100 justify-content-between">
 		<i class="@Nav!.Icon fa-fw @IconSize text-dark" aria-hidden="true"></i>
 		<span class="@FontSize @Nav!.TextColor">@Nav!.Title</span>
-		<span class="float-end text-info">
+		<span class="float-end text-dark">
 			<span class="hebrew">@Nav!.HomeFloatRightHebrew</span>
 		</span>
 	</div>
@@ -21,7 +21,7 @@
 
 	protected string IconSize => $"{(MediaQuery == MediaQuery.Sm ? " fa-2x" : " fa-3x")}";
 	protected string FontSize => $"{(MediaQuery == MediaQuery.Sm ? " fs-5" : " fs-4")}";
-	protected string ButtonCollor => $"{(IsFeatured ? " list-group-item-danger" : " list-group-item-warning")}";
+	protected string ButtonColor => IsFeatured ? "btn-danger" : "btn-warning";
 
 	private void ButtonClicked() 
 	{
