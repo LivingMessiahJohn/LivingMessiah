@@ -1,6 +1,6 @@
 # Sukkot — Agent Instructions
 
-Blazor **Server** app for Sukkot registration and related flows (`net10.0`). Includes Auth0, Stripe checkout/webhooks, and feature-local data access.
+Blazor **Server** app for Sukkot registration and related flows (`net11.0`). Includes Auth0, Stripe checkout/webhooks, and feature-local data access.
 
 ## Layout
 

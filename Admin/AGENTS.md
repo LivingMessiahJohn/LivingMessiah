@@ -1,6 +1,6 @@
 # Admin — Agent Instructions
 
-Blazor **Server** admin app (`net10.0`) with interactive server components, Auth0, and SQL-backed features.
+Blazor **Server** admin app (`net11.0`) with interactive server components, Auth0, and SQL-backed features.
 
 ## Layout
 

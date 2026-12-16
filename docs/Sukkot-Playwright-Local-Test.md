@@ -11,7 +11,7 @@ Project: [`Sukkot.Playwright/`](../Sukkot.Playwright/). Tests do **not** log in 
 ## Prerequisites
 
 - Repo root: `C:\Source\repos\LivingMessiah`
-- .NET SDK that can build `net10.0`
+- .NET SDK that can build `net11.0`
 - **Microsoft Edge** installed (this machine has no Chrome; tests use Edge via `channel: msedge`)
 - Sukkot can run with the `http` launch profile on **http://localhost:5000**
 
@@ -119,7 +119,7 @@ Only needed on a machine without Edge (for example CI). This PC should keep Edge
 
 ```powershell
 dotnet build Sukkot.Playwright/Sukkot.Playwright.csproj
-pwsh Sukkot.Playwright/bin/Debug/net10.0/playwright.ps1 install chromium
+pwsh Sukkot.Playwright/bin/Debug/net11.0/playwright.ps1 install chromium
 ```
 
 Then remove `<Channel>msedge</Channel>` from `playwright.runsettings`.

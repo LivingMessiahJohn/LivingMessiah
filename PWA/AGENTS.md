@@ -1,6 +1,6 @@
 # PWA — Agent Instructions
 
-Public Blazor **WebAssembly** client (`net10.0`). Runs in the browser; keep secrets and privileged logic out of this project.
+Public Blazor **WebAssembly** client (`net11.0`). Runs in the browser; keep secrets and privileged logic out of this project.
 
 ## Layout
 
