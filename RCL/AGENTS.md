@@ -1,6 +1,6 @@
 # RCL — Agent Instructions
 
-Shared **Razor Class Library** (`net10.0`). Consumed by PWA, Admin, and Sukkot. Keep this package host-agnostic.
+Shared **Razor Class Library** (`net11.0`). Consumed by PWA, Admin, and Sukkot. Keep this package host-agnostic.
 
 ## What belongs here
 

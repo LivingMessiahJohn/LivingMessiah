@@ -193,7 +193,7 @@ An early design probe used this file (~153 MB, 123 pages). It is **useful for an
 | 6 | **Auth: connection string for CLI and current Function app settings; Managed Identity is the later hardening path** | Familiar patterns. Function uses Event Grid (no blob stream); pipeline **downloads** in `BlobMode`. |
 | 7 | **Idempotency: default overwrite destination blob** | Re-export after PDF fix; `--skip-existing` for batch safety (teaching blob when `--teaching-only`; MD otherwise). |
 | 8 | **Do not store multi‑MB PDFs in git**; store **text fixtures** + optional local PDF path | Large agendas are 50–250 MB. |
-| 9 | **Target .NET 8 LTS** (`net8.0`) — **locked** | User decision. (Other LivingMessiah apps may target `net10.0`; this product stays on 8 until a separate bump.) |
+| 9 | **Target .NET 8 LTS** (`net8.0`) — **locked** | User decision. (Other LivingMessiah apps may target `net11.0`; this product stays on 8 until a separate bump.) |
 | 10 | **Weekly automation: two Event Grid functions** | Admin → staging. `CompressStagingPdf` publishes to `shabbat-service`. That BlobCreated runs `ProcessShabbatPdf` (teaching extract). CLI remains for manual / batch. |
 | 11 | **Simple full-page line clustering only.** One `Lines` list per page from all text-layer words (midY greedy cluster, left-to-right, top-to-bottom). **No** multi-column / two-column / gutter logic. | Layout recovery is outside project scope; image-text is not fixed by column algorithms. |
 | 12 | **CLI stack: `Microsoft.Extensions.Hosting` + `System.CommandLine` + logging; tests: xUnit** | Familiar .NET / Azure stack. |

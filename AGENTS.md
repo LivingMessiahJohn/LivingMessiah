@@ -23,7 +23,7 @@ Feature UI and feature-local code live under each app’s `Features/` folder (e.
 - Solution: `LivingMessiah.sln`
 - Prefer Aspire for full stack: `cd LivingMessiah.AppHost` then `dotnet run` (starts Api, PWA, Admin, Sukkot)
 - Single project: `dotnet build <Project>/<Project>.csproj` or run from that folder
-- Most apps target `net10.0`; check the project’s `.csproj` if a build fails
+- Most apps target `net11.0`; `Api` and ShabbatPdf stay on `net8.0`. Check the project’s `.csproj` if a build fails
 - Do not commit `bin/`, `obj/`, publish output, or secret-bearing local config
 
 ## Secrets

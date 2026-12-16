@@ -11,7 +11,7 @@ on:
 env:
   AZURE_WEBAPP_NAME: 'livingmessiah-admin'        # ← CHANGE TO YOUR ACTUAL LINUX APP NAME
   AZURE_WEBAPP_PACKAGE_PATH: 'publish-Admin'
-  DOTNET_VERSION: '10.0'                          # ← Update if your project uses a different version
+  DOTNET_VERSION: '11.0'
 
 jobs:
   build-and-deploy:

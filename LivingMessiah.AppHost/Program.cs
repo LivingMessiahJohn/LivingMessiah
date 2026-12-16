@@ -10,9 +10,12 @@ var blobContainerName = builder.Configuration["BlobContainerName"]
 var specialEventConnectionString = builder.Configuration["SpecialEventConnectionString"]
 	?? throw new InvalidOperationException("SpecialEventConnectionString not configured in secrets");
 
-// Add Azure Functions API with configuration
-var apiService = builder.AddProject<Projects.Api>("api")
+// Launch the Functions worker as a process. AddAzureFunctionsProject would provision
+// Azurite in Docker for host storage, and Aspire aborts when Docker Desktop is not running.
+// AzureWebJobsStorage uses the same account as blobs so the host does not need Azurite.
+var apiService = builder.AddDotnetProject("api", "../Api/Api.csproj")
 	.WithEnvironment("AzureStorageConnectionString", storageConnectionString)
+	.WithEnvironment("AzureWebJobsStorage", storageConnectionString)
 	.WithEnvironment("BlobContainerName", blobContainerName)
 	.WithEnvironment("SpecialEventConnectionString", specialEventConnectionString);
 
@@ -27,22 +30,27 @@ var apiService = builder.AddProject<Projects.Api>("api")
 // Sukkot → https://localhost:7201
 
 const int PwaHttpsPort = 7211;
-builder.AddProject<Projects.PWA>("pwa")
-	.WithReference(apiService)
-	.WithUrlForEndpoint("https", url =>
-	{
-		url.DisplayText = $"PWA ({PwaHttpsPort})";
-	});
+// Aspire DCP binds 7211 for the PWA resource even after that process stops.
+// Skip it when using `dotnet watch` on the PWA (launch profile https-watch-pwa).
+if (!bool.TryParse(builder.Configuration["ASPIRE_SKIP_PWA"], out var skipPwa) || !skipPwa)
+{
+	builder.AddDotnetProject("pwa", "../PWA/PWA.csproj")
+		.WithReference(apiService)
+		.WithUrlForEndpoint("https", url =>
+		{
+			url.DisplayText = $"PWA ({PwaHttpsPort})";
+		});
+}
 
 const int AdminHttpsPort = 7191;
-builder.AddProject<Projects.Admin>("admin")
+builder.AddDotnetProject("admin", "../Admin/Admin.csproj")
 	.WithUrlForEndpoint("https", url =>
 	{
 		url.DisplayText = $"Admin ({AdminHttpsPort})";
 	});
 
 const int SukkotHttpsPort = 7201;
-builder.AddProject<Projects.Sukkot>("sukkot")
+builder.AddDotnetProject("sukkot", "../Sukkot/Sukkot.csproj")
 	.WithUrlForEndpoint("https", url =>
 	{
 		url.DisplayText = $"Sukkot ({SukkotHttpsPort})";
