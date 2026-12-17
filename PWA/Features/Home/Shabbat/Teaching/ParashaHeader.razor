@@ -8,8 +8,48 @@
 }
 else
 {
-	<div class="card-header bg-primary fs-6 text-white">
-		<b>Parasha:</b> @Parasha
+	<div class="card-header bg-secondary">
+		<div class="text-center fs-4 text-white">Parasha</div>
+		<div class="d-flex justify-content-between align-items-center">
+			<div class="col text-start">
+				<div class="@MediaQuery.Xs.DivClass"><span class="text-white">@DateXs</span></div>
+				<div class="@MediaQuery.SmOrMdOrLgOrXl.DivClass"><span class="text-white">@Date</span></div>
+			</div>
+			<div class="col text-center text-white">@Triennial.BCV</div>
+			<div class="col text-end">
+				<ParashaDetailToggle ContentIsShowing="ShowingDetails"
+														 OnToggleSelected="ReturnedToggle" />
+			</div>
+		</div>
+
+		@if (ShowingDetails)
+		{
+			<div class="text-dark mt-2">
+				<table class="table table-success table-sm table-hover mb-0">
+					<thead>
+						<tr>
+							<th>Torah</th>
+							<th>Haftorah</th>
+							<th>Brit Chadashah</th>
+							<th><i class="fas fa-external-link-square-alt"></i></th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>@Triennial.TorahAbrv</td>
+							<td>@Triennial.Haftorah</td>
+							<td>@Triennial.Brit</td>
+							<td>
+								<a href="@Triennial.AhavtaURL"
+									 title="Ahavta URL [@Triennial.Value]" target="_blank">
+									<i class="fas fa-external-link-alt"></i>
+								</a>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		}
 	</div>
 }
 
@@ -17,6 +57,9 @@ else
 	[Parameter, EditorRequired] public ParashaEnums.Triennial? Triennial { get; set; }
 
 	string? Parasha;
+	string? Date;
+	string? DateXs;
+	bool ShowingDetails = false;
 
 	protected override void OnParametersSet()
 	{
@@ -26,8 +69,15 @@ else
 		}
 		else
 		{
-			Parasha = Triennial.Date.ToString("yyyy MMMM dd") + " | " + Triennial.BCV;
+			Date = Triennial.Date.ToString(DateFormat.YYYY_MMMM_DD);
+			DateXs = Triennial.Date.ToString(DateFormat.YYYY_MMM_DD);
 		}
+	}
+
+	private Task ReturnedToggle()
+	{
+		ShowingDetails = !ShowingDetails;
+		return Task.CompletedTask;
 	}
 
 }
