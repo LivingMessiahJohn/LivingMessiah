@@ -2,30 +2,24 @@
 
 public static class LunarMonthDates // See FN1 
 {
-  public static readonly DateOnly HeshvanPrevGregYrMonth = DateOnly.Parse("2025-10-12"); // 2025-10-23 - Mo 8
-  public static readonly DateOnly KislevPrevGregYrMonth = DateOnly.Parse("2025-11-09"); //2025-11-21 - Mo 9
-  public static readonly DateOnly TevetPrevGregYrMonth = DateOnly.Parse("2025-12-10"); //2025-12-21 - Mo 10
-  public static readonly DateOnly Shevat = DateOnly.Parse("2026-01-09");  // 2025-01-30 - Mo 11
-  public static readonly DateOnly Adar = DateOnly.Parse("2026-02-18");
-	public static readonly DateOnly Adar2 = DateOnly.MinValue; // FN2: Setting to MinValue means there is no Adar II this year
-  public static readonly DateOnly Nissan = DateOnly.Parse("2026-03-20");
-  public static readonly DateOnly Iyar = DateOnly.Parse("2026-04-18");
-  public static readonly DateOnly Sivan = DateOnly.Parse("2026-05-18");
-  public static readonly DateOnly Tammuz = DateOnly.Parse("2026-06-16");
-  public static readonly DateOnly Av = DateOnly.Parse("2026-07-15");
-  public static readonly DateOnly Elul = DateOnly.Parse("2026-08-14");
-  public static readonly DateOnly Tishri = DateOnly.Parse("2026-09-12");
-  public static readonly DateOnly Heshvan = DateOnly.Parse("2026-10-12");
-  public static readonly DateOnly Kislev = DateOnly.Parse("2026-11-10");
-  public static readonly DateOnly Tevet = DateOnly.Parse("2026-12-10");
+  public static readonly DateOnly Shevat = DateOnly.Parse("2027-01-09");
+  public static readonly DateOnly Adar = DateOnly.Parse("2027-02-08");
+	public static readonly DateOnly Adar2 = DateOnly.Parse("2027-03-09"); // FN2: Setting to MinValue means there is no Adar II this year
+  public static readonly DateOnly Nissan = DateOnly.Parse("2027-04-08");
+  public static readonly DateOnly Iyar = DateOnly.Parse("2027-05-07");
+  public static readonly DateOnly Sivan = DateOnly.Parse("2027-06-06");
+  public static readonly DateOnly Tammuz = DateOnly.Parse("2027-07-05");
+  public static readonly DateOnly Av = DateOnly.Parse("2027-08-03");
+  public static readonly DateOnly Elul = DateOnly.Parse("2027-09-02");
+  public static readonly DateOnly Tishri = DateOnly.Parse("2027-10-01");
+  public static readonly DateOnly Heshvan = DateOnly.Parse("2027-10-31");
+  public static readonly DateOnly Kislev = DateOnly.Parse("2027-11-29");
+  public static readonly DateOnly Tevet = DateOnly.Parse("2027-12-29");
 
   public static IReadOnlyList<DateOnly> List(bool includeMinValue = false)
   {
     var items = new List<DateOnly>
     {
-      HeshvanPrevGregYrMonth,
-      KislevPrevGregYrMonth,
-      TevetPrevGregYrMonth,
       Shevat,
       Adar,
       Adar2,
