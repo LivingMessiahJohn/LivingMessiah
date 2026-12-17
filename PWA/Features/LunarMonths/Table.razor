@@ -6,11 +6,11 @@
   <div class="card-header">
     <h4 class="card-title text-center">Lunar Months <b>@KeyDateYear.YearId</b></h4>
   </div>
-  <TableTemplate Items="CalendarEnums.LunarMonth.List.OrderBy(o => o.Date).ToList()"
+  <TableTemplate Items="CalendarEnums.LunarMonth.List.OrderBy(o => o.Value).ToList()"
                  HeaderCSS="table table-sm table-seconary table-hover">
     <TableHeader>
       <th class="text-info text-center"><br />EV</th>
-      <th class="text-info"><br />Name<sup>&dagger;</sup></th>
+      <th class="text-info"><br />Name</th>
       <th class="text-info text-end"><br />Hebrew</th>
       <th class="text-info text-center">Biblical <br />Name</th>
       <th class="text-info text-end">Biblical <br /> Hebrew</th>
@@ -23,7 +23,7 @@
     </TableHeader>
     <RowTemplate>
       <td class="text-center">@context.Value</td>
-      <td class="@context.FullNameCSS @context.FullNameTextDecorationCSS">@context.FullName</td>
+      <td class="">@context.FullName</td>
       <td class="hebrew16">@context.Hebrew</td>
       <td class="text-center">@context.BiblicalName</td>
       <td class="hebrew16">@context.BiblicalHebrew</td>
@@ -43,19 +43,6 @@
   </TableTemplate>
 
   <div class="card-footer">
-    <p class="card-title">
-      <sup><b>&dagger;</b></sup> The different colors represents the different categories
-      <ul>
-        <li class="text-success fw-bold">Previous Year months</li>
-        <li class="text-primary fw-bold">Current Year months</li>
-        <li class="text-danger fw-bold">Adar II month (used only in pregnant years)</li>
-        <li style="margin-left: 2em; list-style-type: none;">
-          <b>Is Pregnant Year?</b>: @(KeyDateYear.IsPregnant ? "Yes" : "No")
-        </li>
-        <li class="text-seconary fw-bold">Neither Previous nor Current Year months</li>
-      </ul>
-    </p>
-
     <p class="card-title"><b>Column Header Abbreviations</b>: <b>EV</b>: Enum.Value; <b>HS</b>: Hebrew Sort; <b>BS</b>: Babylonian Sort</p>
   </div>
 
