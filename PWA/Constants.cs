@@ -24,6 +24,7 @@ public static class DateFormat
 	public const string ddd_MMMM_dd_YYYY = "ddd, MMMM dd, yyyy";
 	public const string ddd_MMM_dd_YYYY = "ddd, MMM dd, yyyy";
 	public const string YYYY_MM_DD = "yyyy-MM-dd";
+	public const string YYYY_MMM_DD = "yyyy MMM dd";
 	public const string YYYY_MMMM_DD = "yyyy MMMM dd";
 	public const string FeastDayPlanner = "ddd, MMM dd";
 	public const string MMMM_YYYY = "MMMM yyyy";
